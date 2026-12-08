@@ -21,7 +21,8 @@ void menuinsert(listDokter L);
 void menuinsertDokter(listDokter &L);
 void menuinsertPasien(listDokter &L);
 
-void menudelete();
-void menuupdate();
+void menudelete(listDokter &L);
+
+void menuupdate(listDokter &L);
 
 #endif // MENU_H_INCLUDED

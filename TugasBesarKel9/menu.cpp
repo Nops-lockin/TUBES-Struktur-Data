@@ -8,8 +8,8 @@ void clear() {
 
 void next() {
     cout << endl << "Tekan Enter untuk melanjutkan.";
-    cin.get();   // consumes the leftover newline from the previous input
-    cin.get();   // waits for a fresh Enter
+    cin.get();
+    cin.get();
 }
 
 string inpString() {
@@ -49,8 +49,8 @@ void mainmenu(listDokter L) {
 
         if (pil == 1) menuview(L);
         else if (pil == 2) menuinsert(L);
-        else if (pil == 3) menudelete();
-        else if (pil == 4) menuupdate();
+        else if (pil == 3) menudelete(L);
+        else if (pil == 4) menuupdate(L);
         else cout << "Input tidak valid\n\n";
     }
 }
@@ -61,6 +61,7 @@ void menuview(listDokter L) {
     cout << "1. Semua data" << endl;
     cout << "2. Data dokter" << endl;
     cout << "3. Data pasien" << endl;
+    cout << "0. Main menu" << endl;
 
     cout << endl;
 
@@ -101,6 +102,7 @@ void menuinsert(listDokter L) {
     cout << "==============================Menu Insert==============================" << endl;
     cout << "1. Data dokter" << endl;
     cout << "2. Data pasien" << endl;
+    cout << "0. Main menu" << endl;
 
     cout << endl;
 
@@ -110,6 +112,7 @@ void menuinsert(listDokter L) {
 
         if (pil == 1) menuinsertDokter(L);
         else if (pil == 2) menuinsertPasien(L);
+        else if (pil == 0) mainmenu(L);
         else cout << "Pilihan tidak valid\n\n";
     }
 }
@@ -119,6 +122,7 @@ void menuinsertDokter(listDokter &L) {
     cout << "============================Menu Insert Dokter============================" << endl;
     cout << "1. Tambah satu data" << endl;
     cout << "2. Tambah banyak data" << endl;
+    cout << "0. Main menu" << endl;
 
     cout << endl;
 
@@ -167,6 +171,8 @@ void menuinsertDokter(listDokter &L) {
             mainmenu(L);
         }
         else cout << "Pilihan tidak valid\n\n";
+    } else if (pil == 0) {
+        mainmenu(L);
     }
 }
 
@@ -174,25 +180,77 @@ void menuinsertPasien(listDokter &L) {
 
 }
 
-void menudelete() {
+void menudelete(listDokter &L) {
     clear();
     cout << "==============================Menu Delete==============================" << endl;
     cout << "1. Hapus dokter" << endl;
     cout << "2. Hapus pasian" << endl;
     cout << "3. Hapus semua data" << endl;
+    cout << "0. Main menu" << endl;
 
     cout << endl;
 
-    int pil = inpInt();
+    int x;
+    almDokter p;
+    char confirm;
+
+    while(true) {
+        cout << "Silahkan ketik dalam angka: ";
+        int pil = inpInt();
+
+        if (pil == 1) {
+            cout << "Masukkan ID dokter yang ingin dihapus: "; x = inpInt();
+            p = searchDokter(L, x);
+
+            if (x != nullptr) {
+                cout << "Data dokter ditemukan!" << endl << endl;
+                printDokter(L);
+                cout << "Apakah anda yakin ingin menghapus data ini? (Y/N)"; cin >> confirm;
+                if (confirm == "Y") {
+                    deleteDokter(L, p);
+                    cout << "Data berhasil dihapus!" << endl;
+                    next();
+                } else {
+                    menudelete(L);
+                }
+            } else {
+                cout << "Data dokter tidak ditemukan";
+                next();
+                menudelete(L);
+            }
+        } else if (pil == 2) {
+
+        } else if (pil == 3) {
+
+        } else if (pil == 0) {
+            mainmenu(L);
+        } else cout << "Pilihan tidak valid\n\n";
+    }
+    next();
+    mainmenu(L);
 }
 
-void menuupdate() {
+void menuupdate(listDokter &L) {
     clear();
     cout << "==============================Menu Update==============================" << endl;
     cout << "1. Update dokter" << endl;
     cout << "2. Update pasian" << endl;
+    cout << "0. Main menu" << endl;
 
     cout << endl;
 
-    int pil = inpInt();
+    while(true) {
+        cout << "Silahkan ketik dalam angka: ";
+        int pil = inpInt();
+
+        if (pil == 1) {
+
+        }
+        else if (pil == 2) {
+
+        }
+        else if (pil == 0) {
+            mainmenu(L);
+        }
+    }
 }

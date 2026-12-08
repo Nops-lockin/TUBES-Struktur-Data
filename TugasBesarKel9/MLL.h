@@ -52,18 +52,20 @@ bool isEmptyDokter(listDokter L);
 bool isEmptyPasien(almDokter p);
 
 // DOKTER ( MLL )
-void insertElmDokter(listDokter &L, almDokter p); //Insert Last
+void insertElmDokter(listDokter &L, almDokter p);
+void deleteDokter(listDokter &L, almDokter p);
+void updateDokter(listDokter &L, almDokter p);
 almDokter searchDokter(listDokter L, string kodeDokter);
 void printInfo(listDokter L);
+void printDokter(listDokter L);
 
 // PASIEN (BST)
 almPasien createElmPasien(string kode, string nama, int umur, string diagnosa);
-bool isEmptyPasien(almDokter p);
 void insertElmPasien(listDokter &L, string kodeDokter, almPasien q);
 void searchPasien(listDokter &L, string kodeDokter, int idDicari);
 void insertBST(almPasien &root, almPasien q);
+void deleteBST(almPasien &root, int idDicari);
 almPasien searchBST(int idDicari, almPasien root);
-void deleteElmPasien(listDokter &L, string kodeDokter, int idDicari);
 void deleteElmPasien(listDokter &L, string kodeDokter, int idDicari);
 
 #endif // MLL_H_INCLUDED

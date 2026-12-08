@@ -166,22 +166,6 @@ void deleteBST(almPasien &root, int idDicari) {
 }
 
 
-void deleteElmPasien(listDokter &L, string kodeDokter, int idDicari) {
-    almDokter p = searchDokter(L, kodeDokter);
-
-    if (p == nullptr) {
-        cout << "Dokter tidak ditemukan" << endl;
-    } else if (isEmptyPasien(p)) {
-        cout << "Dokter " << kodeDokter << " belum punya pasien" << endl;
-    } else if (deleteBST(p->rootPasien, idDicari)) {
-        p->info.jumlahPasien--;
-        cout << "Pasien " << idDicari << " berhasil dihapus" << endl;
-    } else {
-        cout << "Pasien " << idDicari << " tidak ditemukan" << endl;
-    }
-}
-
-
 
 
 // === [4. PRINT] =====================================================================================================
@@ -250,4 +234,35 @@ void printInfo(listDokter L) {
 
     cout << "==============================================================" << endl;
     */
+}
+
+void printDokter(listDokter L) {
+    cout << "[" << noDokter << "] Dokter    : " << p->info.nama<< " (" << p->info.kode << ")" << endl;
+    cout << "    Spesialis : " << p->info.spesialis << endl;
+    cout << "    Pasien    : " << jumlah << " / " << p->info.maxPasien << endl;
+
+    if (isEmptyPasien(p)) {
+            cout << "    (Belum ada pasien)" << endl;
+        } else {
+            cout << "    ----------------------------------------------------------" << endl;
+            cout << "    " << left
+                 << setw(4)  << "No"
+                 << setw(8)  << "Kode"
+                 << setw(20) << "Nama"
+                 << setw(7)  << "Umur"
+                 << "Diagnosa" << endl;
+            cout << "    ----------------------------------------------------------" << endl;
+
+            q = p->rootPasien;
+            int noPasien = 1;
+            while (q != NULL) {
+                cout << "    " << left
+                     << setw(4)  << noPasien
+                     << setw(8)  << q->info.kode
+                     << setw(20) << q->info.nama
+                     << setw(7)  << q->info.umur
+                     << q->info.diagnosa << endl;
+                q = q->next;
+                noPasien++;
+            }
 }
