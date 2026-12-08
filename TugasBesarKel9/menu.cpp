@@ -136,7 +136,7 @@ void menuinsertDokter(listDokter &L) {
             cout << "Masukkan kode dokter: "; kode = inpString();
             cout << "Masukkan nama dokter: "; nama = inpString();
             cout << "Masukkan spesialis dokter: "; spesialis = inpString();
-            cout << "Masukkan kode dokter: "; maxPasien = inpInt();
+            cout << "Masukkan Kuota Penanganan Pasien: "; maxPasien = inpInt();
             p = createElmDokter(kode, nama, spesialis, maxPasien);
             insertElmDokter(L, p);
 

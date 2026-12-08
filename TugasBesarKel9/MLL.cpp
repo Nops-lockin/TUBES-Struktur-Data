@@ -1,6 +1,8 @@
 #include <iostream>
 #include "MLL.h"
 
+
+// === [1. PRE-REQUISITE] =====================================================================================================
 void createNewList(listDokter &L) {
     L.first = nullptr;
     L.last = nullptr;
@@ -16,13 +18,13 @@ almDokter createElmDokter(string kode, string nama, string spesialis, int maxPas
 
     p->next = nullptr;
     p->prev = nullptr;
-    p->firstPasien = nullptr;
+    p->rootPasien = nullptr;
 
     return p;
 
 }
 
-almPasien createElmPasien(string kode, string nama, int umur, string diagnosa) {
+almPasien createElmPasien(int kode, string nama, int umur, string diagnosa) {
     almPasien p = new elmPasien;
 
     p->info.kode = kode;
@@ -30,8 +32,8 @@ almPasien createElmPasien(string kode, string nama, int umur, string diagnosa) {
     p->info.umur = umur;
     p->info.diagnosa = diagnosa;
 
-    p->next = nullptr;
-    p->prev = nullptr;
+    p->left = nullptr;
+    p->right = nullptr;
 
     return p;
 }
@@ -41,10 +43,10 @@ bool isEmptyDokter(listDokter L) {
 }
 
 bool isEmptyPasien(almDokter p) {
-    return p->firstPasien == nullptr;
+    return p->rootPasien == nullptr;
 }
 
-
+// === [2. DOKTER (DLL)] =====================================================================================================
 void insertElmDokter(listDokter &L, almDokter p) {
     if (isEmptyDokter(L)) {
         L.first = p;
@@ -56,63 +58,6 @@ void insertElmDokter(listDokter &L, almDokter p) {
     }
 }
 
-void insertElmPasien(listDokter &L, string kodeDokter, almPasien q) {
-    almDokter p;
-    almPasien searchAlm;
-
-    p = searchDokter(L, kodeDokter);
-    if (p != nullptr && p->info.jumlahPasien < p->info.maxPasien) {
-        if (isEmptyPasien(p)) {
-            p->firstPasien = q;
-            (p->info.jumlahPasien)++;
-        } else {
-            searchAlm = p->firstPasien;
-            while(searchAlm->next != nullptr) {
-                searchAlm = searchAlm->next;
-            }
-            searchAlm->next = q;
-            q->prev = searchAlm;
-            (p->info.jumlahPasien)++;
-        }
-    } else {
-        cout << "File Dokter Tidak Ditemukan!" << endl;
-    }
-
-
-}
-void deleteElmPasien(listDokter &L, string kodeDokter, string kodePasien) {
-    almDokter p;
-    almPasien q;
-    almPasien prec;
-
-    p = searchDokter(L, kodeDokter);
-    q = searchPasien(p, kodePasien);
-
-    if (p != nullptr) {
-        if (q == p->firstPasien) {
-            (q->next)->prev = nullptr;
-            p->firstPasien = q->next;
-            q->next = nullptr;
-            q = nullptr;
-        } else if (q->next == nullptr) {
-            prec = q->prev;
-            prec->next = nullptr;
-            q->prev = nullptr;
-            q = nullptr;
-        } else if (q != nullptr) {
-            prec = q->prev;
-            prec->next = q->next;
-            (q->next)->prev = prec;
-            q->next = nullptr;
-            q->prev = nullptr;
-        } else {
-            cout << "Pasien Tidak Ditemukan" << endl;
-        }
-    } else {
-        cout << "Dokter Tidak Ditemukan" << endl;
-    }
-
-}
 almDokter searchDokter(listDokter L, string kodeDokter) {
     almDokter p, found;
 
@@ -127,22 +72,123 @@ almDokter searchDokter(listDokter L, string kodeDokter) {
 
     return found;
 }
-almPasien searchPasien(almDokter p, string kodePasien) {
-    almPasien q, found;
 
-    q = p->firstPasien;
-    found = nullptr;
-    while (q != nullptr && found == nullptr) {
-        if (q->info.kode == kodePasien) {
-            found = q;
-        }
-        q = q->next;
+// === [3. PASIEN (BST)] =====================================================================================================
+void insertElmPasien(listDokter &L, string kodeDokter, almPasien q) {
+    almDokter p = searchDokter(L, kodeDokter);
+
+    if (p == nullptr) {
+        cout << "Dokter tidak ditemukan" << endl;
+    } else if ( p != nullptr && p->info.jumlahPasien < p->info.maxPasien) {
+        insertBST(p->rootPasien, q);
     }
-
-    return found;
 }
 
+void searchPasien(listDokter L, string kodeDokter, int idDicari) {
+    almDokter d = searchDokter(L, kodeDokter);
+    if (d != nullptr) {
+        almPasien p = searchBST(idDicari, d->rootPasien);
+    }
+}
+
+void insertBST(almPasien &root, almPasien q) {
+    if (root == nullptr) {
+        root = q;
+    } else if (q->info.kode < root->info.kode) {
+        insertBST(root->left, q);
+    } else if (q->info.kode > root->info.kode) {
+        insertBST(root->right, q);
+    }
+}
+
+almPasien searchBST(int idDicari, almPasien root) {
+    if (root == nullptr) {
+        return nullptr;
+    } else if (idDicari < root->info.kode) {
+        return searchBST(idDicari, root->left);
+    } else if (idDicari > root->info.kode) {
+        return searchBST(idDicari, root->right);
+    }
+
+    return root;
+}
+
+static almPasien cariMinBST(almPasien root) {
+    while (root->left != nullptr) {
+        root = root->left;
+    }
+    return root;
+}
+
+void deleteElmPasien(listDokter &L, string kodeDokter, int idDicari) {
+    almDokter p = searchDokter(L, kodeDokter);
+
+    if (p == nullptr) {
+        cout << "Dokter tidak ditemukan" << endl;
+    } else if (isEmptyPasien(p)) {
+        cout << "Dokter " << kodeDokter << " belum punya pasien" << endl;
+    } else if (searchBST(idDicari, p->rootPasien) == nullptr) {
+        cout << "Pasien " << idDicari << " tidak ditemukan" << endl;
+    } else {
+        deleteBST(p->rootPasien, idDicari);
+        p->info.jumlahPasien--;
+        cout << "Pasien " << idDicari << " berhasil dihapus" << endl;
+    }
+}
+
+void deleteBST(almPasien &root, int idDicari) {
+    if (root == nullptr) {
+        return;
+    }
+
+    if (idDicari < root->info.kode) {
+        deleteBST(root->left, idDicari);
+    } else if (idDicari > root->info.kode) {
+        deleteBST(root->right, idDicari);
+    }
+
+    if (root->left == nullptr && root->right == nullptr) {
+        delete root;
+        root = nullptr;
+    } else if (root->left == nullptr) {
+        almPasien temp = root;
+        root = root->right;
+        delete temp;
+    } else if (root->right == nullptr) {
+        almPasien temp = root;
+        root = root->left;
+        delete temp;
+    } else {
+        almPasien succ = cariMinBST(root->right);
+        root->info = succ->info;
+        deleteBST(root->right, succ->info.kode);
+    }
+}
+
+
+void deleteElmPasien(listDokter &L, string kodeDokter, int idDicari) {
+    almDokter p = searchDokter(L, kodeDokter);
+
+    if (p == nullptr) {
+        cout << "Dokter tidak ditemukan" << endl;
+    } else if (isEmptyPasien(p)) {
+        cout << "Dokter " << kodeDokter << " belum punya pasien" << endl;
+    } else if (deleteBST(p->rootPasien, idDicari)) {
+        p->info.jumlahPasien--;
+        cout << "Pasien " << idDicari << " berhasil dihapus" << endl;
+    } else {
+        cout << "Pasien " << idDicari << " tidak ditemukan" << endl;
+    }
+}
+
+
+
+
+// === [4. PRINT] =====================================================================================================
+
 void printInfo(listDokter L) {
+
+/*
     cout << "==============================================================" << endl;
     cout << "                  DAFTAR DOKTER DAN PASIEN                    " << endl;
     cout << "==============================================================" << endl;
@@ -159,7 +205,7 @@ void printInfo(listDokter L) {
     while (p != NULL) {
         // hitung jumlah pasien
         int jumlah = 0;
-        almPasien q = p->firstPasien;
+        almPasien q = p->rootPasien;
         while (q != NULL) {
             jumlah++;
             q = q->next;
@@ -182,7 +228,7 @@ void printInfo(listDokter L) {
                  << "Diagnosa" << endl;
             cout << "    ----------------------------------------------------------" << endl;
 
-            q = p->firstPasien;
+            q = p->rootPasien;
             int noPasien = 1;
             while (q != NULL) {
                 cout << "    " << left
@@ -203,4 +249,5 @@ void printInfo(listDokter L) {
     }
 
     cout << "==============================================================" << endl;
+    */
 }

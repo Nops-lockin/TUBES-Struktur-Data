@@ -1,0 +1,23 @@
+# depslib dependency file v1.0
+1796713824 source:c:\code\sem_3\tugasbesarkel9\main.cpp
+	<iostream>
+	"menu.h"
+	"MLL.h"
+
+1796713824 c:\code\sem_3\tugasbesarkel9\menu.h
+	<iostream>
+	"MLL.h"
+
+1796732686 c:\code\sem_3\tugasbesarkel9\mll.h
+	<iostream>
+	<iomanip>
+
+1796713824 source:c:\code\sem_3\tugasbesarkel9\mll.cpp
+	<iostream>
+	"MLL.h"
+
+1796717177 source:c:\code\sem_3\tugasbesarkel9\menu.cpp
+	<iostream>
+	"menu.h"
+	"MLL.h"
+

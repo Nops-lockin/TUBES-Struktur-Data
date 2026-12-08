@@ -15,7 +15,7 @@ struct dokter {
 };
 
 struct pasien {
-    string kode;
+    int kode;
     string nama;
     int umur;
     string diagnosa;
@@ -29,13 +29,13 @@ struct elmDokter {
     dokter info;
     almDokter next;
     almDokter prev;
-    almPasien firstPasien;
+    almPasien rootPasien;
 };
 
-struct elmPasien {
+struct elmPasien {  // TREE
     pasien info;
-    almPasien next;
-    almPasien prev;
+    almPasien left;
+    almPasien right;
 };
 
 struct listDokter {
@@ -44,16 +44,26 @@ struct listDokter {
 };
 
 
+// PRE-REQSUISITE
 void createNewList(listDokter &L);
 almDokter createElmDokter(string kode, string nama, string spesialis, int maxPasien);
 almPasien createElmPasien(string kode, string nama, int umur, string diagnosa);
 bool isEmptyDokter(listDokter L);
 bool isEmptyPasien(almDokter p);
+
+// DOKTER ( MLL )
 void insertElmDokter(listDokter &L, almDokter p); //Insert Last
-void insertElmPasien(listDokter &L, string kodeDokter, almPasien q); //Insert Last
-void deleteElmPasien(listDokter &L, string kodeDokter, string kodePasien);
 almDokter searchDokter(listDokter L, string kodeDokter);
-almPasien searchPasien(almDokter p, string kodePasien);
 void printInfo(listDokter L);
+
+// PASIEN (BST)
+almPasien createElmPasien(string kode, string nama, int umur, string diagnosa);
+bool isEmptyPasien(almDokter p);
+void insertElmPasien(listDokter &L, string kodeDokter, almPasien q);
+void searchPasien(listDokter &L, string kodeDokter, int idDicari);
+void insertBST(almPasien &root, almPasien q);
+almPasien searchBST(int idDicari, almPasien root);
+void deleteElmPasien(listDokter &L, string kodeDokter, int idDicari);
+void deleteElmPasien(listDokter &L, string kodeDokter, int idDicari);
 
 #endif // MLL_H_INCLUDED
