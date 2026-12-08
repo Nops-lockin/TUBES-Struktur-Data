@@ -1,20 +1,26 @@
 #ifndef MENU_H_INCLUDED
 #define MENU_H_INCLUDED
 #include <iostream>
+#include "MLL.h"
 
 using namespace std;
 
-int pil;
-
 void clear();
 void next();
-void error();
 string inpString();
 int inpInt();
 
-void mainmenu();
-void menuview();
-void menuinsert();
+void mainmenu(listDokter L);
+
+void menuview(listDokter L);
+void viewall(listDokter L);
+void viewdokter(listDokter L);
+void viewpasien(listDokter L);
+
+void menuinsert(listDokter L);
+void menuinsertDokter(listDokter &L);
+void menuinsertPasien(listDokter &L);
+
 void menudelete();
 void menuupdate();
 

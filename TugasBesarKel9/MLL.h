@@ -39,21 +39,21 @@ struct elmPasien {
 };
 
 struct listDokter {
-    elmDokter first;
-    elmDokter last;
+    almDokter first;
+    almDokter last;
 };
 
 
 void createNewList(listDokter &L);
-almDokter createElmDokter(string kode, nama, spesialis, int maxPasien);
-almPasien createElmPasien(string kode, nama, int umur, string diagnosa);
+almDokter createElmDokter(string kode, string nama, string spesialis, int maxPasien);
+almPasien createElmPasien(string kode, string nama, int umur, string diagnosa);
 bool isEmptyDokter(listDokter L);
 bool isEmptyPasien(almDokter p);
 void insertElmDokter(listDokter &L, almDokter p); //Insert Last
 void insertElmPasien(listDokter &L, string kodeDokter, almPasien q); //Insert Last
-void deleteElmPasien(listDokter &L, string kodeDokter, kodePasien);
-elmDokter searchDokter(listDokter L, string kodeDokter);
-elmPasien searchPasien(almDokter p, string kodePasien);
+void deleteElmPasien(listDokter &L, string kodeDokter, string kodePasien);
+almDokter searchDokter(listDokter L, string kodeDokter);
+almPasien searchPasien(almDokter p, string kodePasien);
 void printInfo(listDokter L);
 
 #endif // MLL_H_INCLUDED

@@ -1,11 +1,13 @@
 #include <iostream>
-#include <iomanip>
+#include "menu.h"
 #include "MLL.h"
 
 using namespace std;
 
 int main()
 {
-    cout << "Hello world!" << endl;
-    return 0;
+    listDokter L;
+    createNewList(L);
+
+    mainmenu(L);
 }

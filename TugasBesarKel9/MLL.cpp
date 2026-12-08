@@ -1,10 +1,11 @@
+#include <iostream>
 #include "MLL.h"
 
 void createNewList(listDokter &L) {
     L.first = nullptr;
     L.last = nullptr;
 }
-almDokter createElmDokter(string kode, nama, spesialis, int maxPasien) {
+almDokter createElmDokter(string kode, string nama, string spesialis, int maxPasien) {
     almDokter p = new elmDokter;
 
     p->info.kode = kode;
@@ -21,7 +22,7 @@ almDokter createElmDokter(string kode, nama, spesialis, int maxPasien) {
 
 }
 
-almPasien createElmPasien(string kode, nama, int umur, string diagnosa) {
+almPasien createElmPasien(string kode, string nama, int umur, string diagnosa) {
     almPasien p = new elmPasien;
 
     p->info.kode = kode;
@@ -79,10 +80,10 @@ void insertElmPasien(listDokter &L, string kodeDokter, almPasien q) {
 
 
 }
-void deleteElmPasien(listDokter &L, string kodeDokter, kodePasien) {
-    elmDokter p;
-    elmPasien q;
-    elmPasien prec;
+void deleteElmPasien(listDokter &L, string kodeDokter, string kodePasien) {
+    almDokter p;
+    almPasien q;
+    almPasien prec;
 
     p = searchDokter(L, kodeDokter);
     q = searchPasien(p, kodePasien);
@@ -112,7 +113,7 @@ void deleteElmPasien(listDokter &L, string kodeDokter, kodePasien) {
     }
 
 }
-elmDokter searchDokter(listDokter L, string kodeDokter) {
+almDokter searchDokter(listDokter L, string kodeDokter) {
     almDokter p, found;
 
     p = L.first;
@@ -126,7 +127,7 @@ elmDokter searchDokter(listDokter L, string kodeDokter) {
 
     return found;
 }
-elmPasien searchPasien(almDokter p, string kodePasien) {
+almPasien searchPasien(almDokter p, string kodePasien) {
     almPasien q, found;
 
     q = p->firstPasien;
