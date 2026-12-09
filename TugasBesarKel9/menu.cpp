@@ -284,10 +284,11 @@ void menudelete(listDokter &L) {
             if (p != nullptr) {
                 cout << "\nData dokter ditemukan!" << endl << endl;
                 printDokter(p);
-                cout << "Masukkan ID pasien yang ingin dihapus: "; x2 = inpInt();
+                cout << "\nMasukkan kode pasien yang ingin dihapus: "; x2 = inpInt();
 
                 cout << "\nApakah anda yakin ingin menghapus data ini? (Y/N) : "; confirm = inpString();
                 if (confirm == "Y") {
+                    cout << endl;
                     deleteElmPasien(L, x, x2);
                     cout << "Data berhasil dihapus!" << endl;
                     next();
