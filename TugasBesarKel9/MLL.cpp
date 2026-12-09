@@ -1,12 +1,11 @@
 #include <iostream>
 #include "MLL.h"
 
-
-// === [1. PRE-REQUISITE] =====================================================================================================
 void createNewList(listDokter &L) {
     L.first = nullptr;
     L.last = nullptr;
 }
+
 almDokter createElmDokter(string kode, string nama, string spesialis, int maxPasien) {
     almDokter p = new elmDokter;
 
@@ -46,7 +45,6 @@ bool isEmptyPasien(almDokter p) {
     return p->rootPasien == nullptr;
 }
 
-// === [2. DOKTER (DLL)] =====================================================================================================
 void insertElmDokter(listDokter &L, almDokter p) {
     if (isEmptyDokter(L)) {
         L.first = p;
@@ -73,7 +71,16 @@ almDokter searchDokter(listDokter L, string kodeDokter) {
     return found;
 }
 
-// === [3. PASIEN (BST)] =====================================================================================================
+void deleteDokter(listDokter &L, almDokter p) {
+
+}
+
+void updateDokter(listDokter &L, almDokter p) {
+
+}
+
+
+
 void insertElmPasien(listDokter &L, string kodeDokter, almPasien q) {
     almDokter p = searchDokter(L, kodeDokter);
 
@@ -167,12 +174,8 @@ void deleteBST(almPasien &root, int idDicari) {
 
 
 
-
-// === [4. PRINT] =====================================================================================================
-
 void printInfo(listDokter L) {
 
-/*
     cout << "==============================================================" << endl;
     cout << "                  DAFTAR DOKTER DAN PASIEN                    " << endl;
     cout << "==============================================================" << endl;
@@ -192,7 +195,7 @@ void printInfo(listDokter L) {
         almPasien q = p->rootPasien;
         while (q != NULL) {
             jumlah++;
-            q = q->next;
+            q = q->right;
         }
 
         cout << "[" << noDokter << "] Dokter    : " << p->info.nama
@@ -221,7 +224,7 @@ void printInfo(listDokter L) {
                      << setw(20) << q->info.nama
                      << setw(7)  << q->info.umur
                      << q->info.diagnosa << endl;
-                q = q->next;
+                q = q->right;
                 noPasien++;
             }
             cout << "    ----------------------------------------------------------" << endl;
@@ -233,11 +236,18 @@ void printInfo(listDokter L) {
     }
 
     cout << "==============================================================" << endl;
-    */
 }
 
-void printDokter(listDokter L) {
-    cout << "[" << noDokter << "] Dokter    : " << p->info.nama<< " (" << p->info.kode << ")" << endl;
+void printDokter(almDokter p) {
+    int jumlah = 0;
+
+    almPasien q = p->rootPasien;
+    while (q != NULL) {
+        jumlah++;
+        q = q->right;
+    }
+
+    cout << "    Dokter    : " << p->info.nama<< " (" << p->info.kode << ")" << endl;
     cout << "    Spesialis : " << p->info.spesialis << endl;
     cout << "    Pasien    : " << jumlah << " / " << p->info.maxPasien << endl;
 
@@ -262,7 +272,8 @@ void printDokter(listDokter L) {
                      << setw(20) << q->info.nama
                      << setw(7)  << q->info.umur
                      << q->info.diagnosa << endl;
-                q = q->next;
+                q = q->right;
                 noPasien++;
             }
+    }
 }

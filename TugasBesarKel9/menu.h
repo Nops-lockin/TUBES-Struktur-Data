@@ -13,9 +13,6 @@ int inpInt();
 void mainmenu(listDokter L);
 
 void menuview(listDokter L);
-void viewall(listDokter L);
-void viewdokter(listDokter L);
-void viewpasien(listDokter L);
 
 void menuinsert(listDokter L);
 void menuinsertDokter(listDokter &L);
